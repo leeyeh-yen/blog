@@ -3,12 +3,13 @@ import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { cp, mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import matter from 'gray-matter'
 import sharp from 'sharp'
 
 const exec = promisify(execFile)
-const root = process.cwd()
+const root = fileURLToPath(new URL('../', import.meta.url))
 const adminDir = path.join(root, 'admin', 'web')
 const siteDir = path.join(root, 'site')
 const postsDir = path.join(root, 'site', 'posts')
